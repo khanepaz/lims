@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO Meta Tags -->
+<meta name="description" content="سیستم جامع مدیریت اطلاعات آزمایشگاه (LIMS) مطابق با استاندارد ISO 17025:2017 برای مدیریت آزمایشگاه‌های آزمون و کالیبراسیون. شامل ماژول‌های عدم قطعیت، اعتبارسنجی، مدیریت ریسک، تضمین کیفیت و کالیبراسیون.">
+<meta name="keywords" content="LIMS, ISO 17025, سیستم مدیریت آزمایشگاه, عدم قطعیت اندازه‌گیری, اعتبارسنجی روش آزمون, مدیریت ریسک آزمایشگاه, کالیبراسیون, تضمین کیفیت, قواعد تصمیم‌گیری, مقایسات بین آزمایشگاهی, کنترل کیفیت آماری, آزمایشگاه, حامد خانه‌پز">
+<meta name="author" content="حامد خانه‌پز">
+<meta name="robots" content="index, follow">
+<meta name="geo.region" content="IR">
+<meta name="language" content="fa">
+<meta name="theme-color" content="#4f46e5">
+
+<!-- Open Graph / Facebook (برای به اشتراک‌گذاری در شبکه‌های اجتماعی) -->
+<meta property="og:locale" content="fa_IR">
+<meta property="og:type" content="website">
+<meta property="og:title" content="سیستم LIMS - ISO 17025 | مدیریت آزمایشگاه مطابق استاندارد">
+<meta property="og:description" content="سیستم جامع مدیریت اطلاعات آزمایشگاه (LIMS) مطابق با استاندارد ISO 17025:2017 برای بهبود کارایی و انطباق آزمایشگاه‌های آزمون و کالیبراسیون.">
+<meta property="og:url" content="http://iso17025-docs.ir/"> 
+<meta property="og:site_name" content="سیستم LIMS - ISO 17025">
+<meta property="og:image" content="https://s6.uupload.ir/files/image_59ui.png"> 
+<meta property="og:image:alt" content="داشبورد سیستم LIMS مطابق ISO 17025">
+
+
+
+<!-- Canonical URL (جلوگیری از محتوای تکراری) -->
+<link rel="canonical" href="http://iso17025-docs.ir/" />
+
+<!-- Favicon  -->
+<link rel="icon" type="image/x-icon" href="favicon/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon/favicon-16x16.png">
+    <title>سیستم LIMS - ISO 17025</title>
+
+    <!-- Bootstrap RTL CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.rtl.min.css" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700&display=swap');
+
+        body {
+            font-family: 'Vazirmatn';
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: #6b7280;
+            text-decoration: none;
+        }
+
+        /* Custom Navbar */
+        .custom-navbar {
+            background: rgba(255, 255, 255, 0.95) !important;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .navbar-brand {
+            font-weight: bold;
+            color: #4f46e5 !important;
+            font-size: 1.5rem;
+        }
+
+        .user-profile {
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            background: rgba(79, 70, 229, 0.1);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .user-profile:hover {
+            background: rgba(79, 70, 229, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(45deg, #4f46e5, #7c3aed);
+        }
+
+        /* Custom Sidebar */
+        .custom-sidebar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+
+
+            transition: transform 0.3s ease;
+            position: sticky;
+            top: 76px;
+        }
+
+        .menu-item {
+            margin: 0.5rem 1rem;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .menu-header {
+            background: rgba(79, 70, 229, 0.05);
+            border: none;
+            font-weight: 600;
+            color: #374151;
+            transition: all 0.3s ease;
+            text-align: right;
+        }
+
+        .menu-header:hover {
+            background: rgba(79, 70, 229, 0.1);
+            transform: translateX(-5px);
+        }
+
+        .menu-header.active {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+        }
+
+        .menu-arrow {
+            transition: transform 0.3s ease;
+        }
+
+        .menu-arrow.rotated {
+            transform: rotate(90deg);
+        }
+
+        .submenu-item {
+            border-right: 3px solid transparent;
+            transition: all 0.3s ease;
+            color: #6b7280;
+        }
+
+        .submenu-item:hover {
+            background: rgba(79, 70, 229, 0.1);
+            color: #4f46e5;
+            border-right-color: #4f46e5;
+            transform: translateX(-3px);
+        }
+
+        /* Dashboard Content */
+        .dashboard-header {
+            text-align: center;
+            color: white;
+        }
+
+        .dashboard-title {
+            font-size: 3rem;
+            font-weight: bold;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .dashboard-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Custom Cards */
+        .module-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            height: 100%;
+        }
+
+        .module-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            color: #4f46e5;
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #1f2937;
+        }
+
+        .card-description {
+            color: #6b7280;
+            line-height: 1.6;
+        }
+
+        /* Stats Cards */
+        .stat-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            text-align: center;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #4f46e5;
+        }
+
+        .stat-label {
+            color: #6b7280;
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Styles */
+        @media (max-width: 768px) {
+            .custom-sidebar {
+                position: fixed;
+                top: 0;
+                right: 0;
+                height: 100vh;
+                z-index: 1050;
+                transform: translateX(100%);
+                width: 300px;
+                box-shadow: -5px 0 30px rgba(0, 0, 0, 0.2);
+            }
+
+            .custom-sidebar.show {
+                transform: translateX(0);
+            }
+
+            .dashboard-title {
+                font-size: 2rem;
+            }
+
+            .dashboard-subtitle {
+                font-size: 1rem;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .card-icon {
+                font-size: 2.5rem;
+            }
+
+            .card-title {
+                font-size: 1.2rem;
+            }
+
+            .navbar-brand {
+                font-size: 1.2rem;
+            }
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1040;
+            display: none;
+        }
+
+        .sidebar-overlay.show {
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .custom-sidebar {
+                /* کدهای موجود... */
+                overflow-y: auto;
+                /* این خط رو اضافه کن */
+            }
+        }
+
+        .footer {
+            text-align: center;
+            background-color: white;
+        }
+
+
+        .dropdown-toggle {
+            border-color: transparent;
+            background: linear-gradient(45deg, #4f46e5, #7c3aed);
+        }
+
+        .dropdown-menu {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background-color: transparent !important;
+        }
+
+
+
+        .dropdown-item.active,
+        .dropdown-item:active {
+            color: var(--bs-dropdown-link-active-color);
+            text-decoration: none;
+            background-color: transparent !important;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg custom-navbar sticky-top">
+        <div class="container-fluid">
+            <div class="d-flex align-items-center">
+                <button class="btn btn-outline-primary d-lg-none me-2" type="button" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <span class="navbar-brand mb-0">
+                    <i class="fas fa-microscope me-2"></i>سیستم LIMS - ISO 17025
+                </span>
+            </div>
+
+            <div class="user-profile d-flex align-items-center text-decoration-none" onclick="toggleUserMenu()">
+                <div class="dropdown">
+                    <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton2"
+                        data-bs-toggle="dropdown" aria-expanded="false">
+                        اطلاعات کلی آزمایشگاه
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="dropdownMenuButton2">
+                        <li><a class="dropdown-item active"
+                                href="Information/laboratory information total.html">آزمایشگاه و پرسنل</a></li>
+                        <li><a class="dropdown-item" href="#"> خروج</a></li>
+
+                    </ul>
+                </div>
+                <div
+                    class="user-avatar rounded-circle d-flex align-items-center justify-content-center text-white fw-bold me-2">
+                    <img src="" alt="">
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" onclick="closeSidebar()"></div>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <aside class="col-lg-3 col-xl-3 custom-sidebar p-0" id="sidebar">
+                <button class="btn btn-light position-absolute top-0 start-0 m-3 d-lg-none" onclick="closeSidebar()">
+                    <i class="fas fa-times"></i>
+                </button>
+
+                <div class="pt-4">
+                    <!-- Dashboard -->
+                    <div class="menu-item">
+                        <a href="Index.html" class="btn menu-header w-100 d-flex align-items-center p-3 active"
+                            onclick="setActiveMenu(this)">
+                            <i class="fas fa-home me-3"></i>
+                            <span>داشبورد</span>
+                        </a>
+                    </div>
+
+                    <!-- Login -->
+                    <div class="menu-item">
+                        <button class="btn menu-header w-100 d-flex align-items-center p-3"
+                            onclick="toggleSubmenu(this)" data-bs-toggle="collapse" data-bs-target="#loginSubmenu">
+                            <i class="fas fa-key me-3"></i>
+                            <span>ورود و احراز هویت</span>
+                            <i class="fas fa-chevron-left ms-auto menu-arrow"></i>
+                        </button>
+                        <div class="collapse" id="loginSubmenu">
+                            <div class="bg-light bg-opacity-50">
+                                <div class="submenu-item p-3 ps-5 cursor-pointer"><a href="login.html">ورود کاربران</a>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lab Info -->
+                    <div class="menu-item">
+                        <button class="btn menu-header w-100 d-flex align-items-center p-3"
+                            onclick="toggleSubmenu(this)" data-bs-toggle="collapse" data-bs-target="#labInfoSubmenu">
+                            <i class="fas fa-info-circle me-3"></i>
+                            <span>اطلاعات کلی آزمایشگاه</span>
+                            <i class="fas fa-chevron-left ms-auto menu-arrow"></i>
+                        </button>
+                        <div class="collapse" id="labInfoSubmenu">
+                            <div class="bg-light bg-opacity-50">
+                                <div class="submenu-item p-3 ps-5 cursor-pointer"><a
+                                        href="Information/laboratory information.html">اطلاعات آزمایشگاه</a></div>
+                                <div class="submenu-item p-3 ps-5 cursor-pointer"><a
+                                        href="Information/Personal information.html">مدیریت پرسنل</a></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Customers -->
+                    <div class="menu-item">
+                        <a href="Uncertainty/uncertainty 14040520.html"
+                            class="btn menu-header w-100 d-flex align-items-center p-3" onclick="toggleSubmenu(this)"
+                            data-bs-target="#customersSubmenu">
+                            <i class="fas fa-code-commit me-3"></i>
+                            محاسبه عدم قطعیت اندازه گیری
+                            <i class="fas fa-chevron-left ms-auto menu-arrow"></i>
+                        </a>
+                    </div>
+
+                    <!-- Samples -->
+                    <div class="menu-item">
+                        <a href="Decision Rules/Decision Rules.html"
+                            class="btn menu-header w-100 d-flex align-items-center p-3" onclick="toggleSubmenu(this)"
+                            data-bs-target="#samplesSubmenu">
+                            <i class="fas fa-code-fork me-3"></i>
+                            <span>قواعد تصمیم گیری </span>
+                            <i class="fas fa-chevron-left ms-auto menu-arrow"></i>
+                        </a>
+                    </div>
+
+                    <!-- Tests -->
+                    <div class="menu-item">
+                        <a href="Verification/Verification.html"
+                            class="btn menu-header w-100 d-flex align-items-center p-3" onclick="toggleSubmenu(this)"
+                            data-bs-target="#testsSubmenu">
+                            <i class="fas fa-list-check me-3"></i>
+                            <span>تصدیق برگه کالیبراسیون </span>
+                            <i class="fas fa-chevron-left ms-auto menu-arrow"></i>
+                        </a>
+                    </div>
+                    <div class="menu-item">
+                        <a href="validation/index.html" class="btn menu-header w-100 d-flex align-items-center p-3"
+                            onclick="toggleSubmenu(this)" data-bs-target="#testsSubmenu">
+                            <i class="fas fa-check-to-slot me-3"></i>
+                            <span>اعتبار سنجی روش آزمون</span>
+                            <i class="fas fa-chevron-left ms-auto menu-arrow"></i>
+                        </a>
+
+                    </div>
+
+                    <!-- Results -->
+                    <div class="menu-item">
+                        <a href="Risk management system/Risk-Management-System.html"
+                            class="btn menu-header w-100 d-flex align-items-center p-3" onclick="toggleSubmenu(this)"
+                            data-bs-target="#resultsSubmenu">
+                            <i class="fas fa-building-shield me-3"></i>
+                            <span>مدیریت ریسک</span>
+                            <i class="fas fa-chevron-left ms-auto menu-arrow"></i>
+                        </a>
+                    </div>
+
+                    <!-- Assurance -->
+                    <div class="menu-item">
+                        <button class="btn menu-header w-100 d-flex align-items-center p-3"
+                            onclick="toggleSubmenu(this)" data-bs-toggle="collapse" data-bs-target="#assuranceSubmenu">
+                            <i class="fas fa-bullseye me-3"></i>
+                            <span>تضمین کیفیت نتایج </span>
+                            <i class="fas fa-chevron-left ms-auto menu-arrow"></i>
+                        </button>
+                        <div class="collapse" id="assuranceSubmenu">
+                            <div class="bg-light bg-opacity-50">
+                                <div class="submenu-item p-3 ps-5 cursor-pointer"> <a
+                                        href="Assurance/Operator comparison system/index.html">مقایسه دو جفتی</a></div>
+                                <div class="submenu-item p-3 ps-5 cursor-pointer"> <a
+                                        href="Assurance/ILC/index.html">مقایسات بین آزمایشگاهی</a></div>
+                                <!-- <div class="submenu-item p-3 ps-5 cursor-pointer"> <a
+                                        href="Assurance/Group/tazmin grohi.html"> تضمین کیفیت گروهی </a></div>
+     
+                            </div> -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- QC -->
+                    <div class="menu-item">
+                        <a href="qc/Index.html" class="btn menu-header w-100 d-flex align-items-center p-3"
+                            onclick="toggleSubmenu(this)" data-bs-target="#resultsSubmenu">
+                            <i class="fas fa-chart-column me-3"></i>
+                            <span>کنترل کیفیت آماری</span>
+                            <i class="fas fa-chevron-left ms-auto menu-arrow"></i>
+                        </a>
+                    </div>
+
+                    <!-- calibration -->
+                    <div class="menu-item">
+                        <button class="btn menu-header w-100 d-flex align-items-center p-3"
+                            onclick="toggleSubmenu(this)" data-bs-toggle="collapse" data-bs-target="#calibration">
+                            <i class="fas fa-arrows-to-circle me-3"></i>
+                            <span> کالیبراسیون </span>
+                            <i class="fas fa-chevron-left ms-auto menu-arrow"></i>
+                        </button>
+                        <div class="collapse" id="calibration">
+                            <div class="bg-light bg-opacity-50">
+                                <div class="submenu-item p-3 ps-5 cursor-pointer"><a
+                                        href="Calibration Program Management/CalibrationProgramEquipmentlist.html">برنامه
+                                        کالیبراسیون</a> </div>
+                                <div class="submenu-item p-3 ps-5 cursor-pointer"><a
+                                        href="Calibration Program Management/Estimation of Calibration Period.html">تخمین
+                                        دوره کالیبراسیون</a></div>
+
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="col-lg-9 col-xl-9 p-4">
+                <div class="dashboard-header mb-5 text-center">
+                    <h1 class="dashboard-title mb-3">LIMS</h1>
+                    <p class="dashboard-subtitle">سیستم جامع مدیریت اطلاعات آزمایشگاه مطابق استاندارد ISO 17025</p>
+                </div>
+
+
+                <!-- Module Cards -->
+                <div class="row g-4">
+                    <div class="col-md-6 col-xl-4">
+                        <a href="Uncertainty/uncertainty 14040520.html">
+                            <div class="module-card p-4 h-100" onclick="navigateToModule('عدم قطعیت')">
+                                <div class="card-icon mb-3">
+                                    <i class="fas fa-code-commit"></i>
+                                </div>
+                                <h3 class="card-title mb-3">عدم قطعیت نتایج اندازه گیری</h3>
+                                <p class="card-description">اندازه گیری هوشمند عدم قطعیت نتایج اندازه گیری با امکان
+                                    فرمول دهی سفارشی</p>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="col-md-6 col-xl-4">
+                        <a href="Decision Rules/Decision Rules.html">
+                            <div class="module-card p-4 h-100"
+                                onclick="navigateToModule('قواعد تصمیم گیری و بیانیه انطباق')">
+                                <div class="card-icon mb-3">
+                                    <i class="fas fa-code-fork"></i>
+                                </div>
+                                <h3 class="card-title mb-3"> قواعد تصمیم گیری و بیانیه انطباق</h3>
+                                <p class="card-description">اعلام بیانیه انطباق بر اساس قاعده تصمیم گیری منتخب کاربر</p>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="col-md-6 col-xl-4">
+                        <a href="Verification/Verification.html">
+                            <div class="module-card p-4 h-100" onclick="navigateToModule('تصدیق برگه کالیبراسیون')">
+                                <div class="card-icon mb-3">
+                                    <i class="fas fa-list-check"></i>
+                                </div>
+                                <h3 class="card-title mb-3">تصدیق برگه کالیبراسیون </h3>
+                                <p class="card-description">فرایند تصدیق برگه کالیبراسیون نقطه به نقطه ، محاسبات TUR ,
+                                    G.B.
+                                    PC و معادله خط </p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-6 col-xl-4">
+                        <a href="validation/index.html">
+                            <div class="module-card p-4 h-100" onclick="navigateToModule('اعتبار سنجی روش آزمون')">
+                                <div class="card-icon mb-3">
+                                    <i class="fas fa-check-to-slot"></i>
+                                </div>
+                                <h3 class="card-title mb-3">اعتبار سنجی روش آزمون </h3>
+                                <p class="card-description">اعتبار سنجی روش آزمون با بهره گیری از 4 متد استاندارد </p>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="col-md-6 col-xl-4">
+                        <a href="Risk Management System/Risk-Management-System.html">
+                            <div class="module-card p-4 h-100" onclick="navigateToModule('مدیریت ریسک')">
+                                <div class="card-icon mb-3">
+                                    <i class="fas fa-building-shield"></i>
+                                </div>
+                                <h3 class="card-title mb-3">مدیریت ریسک </h3>
+                                <p class="card-description">مدیریت ریسک ها و فرصت ها در آزمایشگاه با امکان پیگیری</p>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="col-md-6 col-xl-4">
+                        <a href="Assurance/Operator comparison system/index.html">
+                            <div class="module-card p-4 h-100" onclick="navigateToModule('مقایسه دو جفتی')">
+                                <div class="card-icon mb-3">
+                                    <i class="fas fa-scale-unbalanced"></i>
+                                </div>
+                                <h3 class="card-title mb-3">مقایسه دو جفتی </h3>
+                                <p class="card-description">محاسبه f, t میان دو جفت پارامتر اعم از اپراتور ها، سیستم ها
+                                    و
+                                    روش ها </p>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="col-md-6 col-xl-4">
+                        <a href="Assurance/ILC/index.html">
+                            <div class="module-card p-4 h-100" onclick="navigateToModule('مقایسات بین آزمایشگاهی')">
+                                <div class="card-icon mb-3">
+                                    <i class="fas fa-chart-simple"></i>
+                                </div>
+                                <h3 class="card-title mb-3">مقایسات بین آزمایشگاهی </h3>
+                                <p class="card-description">امکان تعریف تعداد دلخوام نمونه و آزمایشگاه و گزارش گیری h ,
+                                    k
+                                </p>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="col-md-6 col-xl-4">
+                        <a href="qc/Index.html">
+                            <div class="module-card p-4 h-100" onclick="navigateToModule(' کنترل کیفیت آماری ')">
+                                <div class="card-icon mb-3">
+                                    <i class="fas fa-chart-column"></i>
+                                </div>
+                                <h3 class="card-title mb-3">کنترل کیفیت آماری </h3>
+                                <p class="card-description">ابزار های هوشمند کنترل کیفی آماری نتایج
+                                </p>
+                            </div>
+                        </a>
+                    </div>
+
+                    <!-- <div class="col-md-6 col-xl-4">
+                        <a href="Assurance/Group/tazmin grohi.html">
+                            <div class="module-card p-4 h-100" onclick="navigateToModule('تضمین کیفیت گروهی')">
+                                <div class="card-icon mb-3">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <h3 class="card-title mb-3">تضمین کیفیت نتایج گروهی </h3>
+                                <p class="card-description">ارائه انحراف از معیار و حدود کنترلی نتایج گروهی</p>
+                            </div>
+                        </a>
+                    </div> -->
+
+
+                    <div class="col-md-6 col-xl-4">
+                        <a href="Calibration Program Management/CalibrationProgramEquipmentlist.html">
+                            <div class="module-card p-4 h-100" onclick="navigateToModule('برنامه کالیبراسیون تجهیزات')">
+                                <div class="card-icon mb-3">
+                                    <i class="fas fa-calendar-check"></i>
+                                </div>
+                                <h3 class="card-title mb-3">برنامه کالیبراسیون </h3>
+                                <p class="card-description">مدیریت تجهیزات به همراه برنامه کالیبراسیون</p>
+                            </div>
+                        </a>
+                    </div>
+
+
+                    <div class="col-md-6 col-xl-4">
+                        <a href="Calibration Program Management/Estimation of Calibration Period.html">
+                            <div class="module-card p-4 h-100" onclick="navigateToModule('تخمین دوره کالیبراسیون')">
+                                <div class="card-icon mb-3">
+                                    <i class="fas fa-arrows-turn-to-dots"></i>
+                                </div>
+                                <h3 class="card-title mb-3">تخمین بازه کالیبراسیون </h3>
+                                <p class="card-description">تخمین دوره های کالیبراسیون تجهیزات آزمایشگاه با امکان سفارشی
+                                    سازی</p>
+                            </div>
+                        </a>
+                    </div>
+
+
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div class="footer">
+        <span>طراح و توسعه دهنده : حامد خانه پز</span>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.querySelector('.sidebar-overlay');
+
+            sidebar.classList.toggle('show');
+            overlay.classList.toggle('show');
+
+            // Prevent body scroll on mobile
+            if (sidebar.classList.contains('show')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = '';
+            }
+        }
+
+        function closeSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.querySelector('.sidebar-overlay');
+
+            sidebar.classList.remove('show');
+            overlay.classList.remove('show');
+            document.body.style.overflow = '';
+        }
+
+        function toggleSubmenu(button) {
+            const arrow = button.querySelector('.menu-arrow');
+
+            // Handle arrow rotation
+            button.addEventListener('click', function () {
+                setTimeout(() => {
+                    const target = button.getAttribute('data-bs-target');
+                    const collapse = document.querySelector(target);
+                    if (collapse.classList.contains('show') || collapse.classList.contains('collapsing')) {
+                        arrow.classList.add('rotated');
+                    } else {
+                        arrow.classList.remove('rotated');
+                    }
+                }, 10);
+            });
+        }
+
+        function setActiveMenu(element) {
+            // Remove active class from all menu headers
+            document.querySelectorAll('.menu-header').forEach(header => {
+                header.classList.remove('active');
+            });
+
+            // Add active class to clicked element
+            element.classList.add('active');
+        }
+
+        // function toggleUserMenu() {
+        //     alert('منوی کاربری - می‌توانید تنظیمات پروفایل، تغییر رمز عبور و خروج از سیستم را اینجا قرار دهید');
+        // }
+
+        function navigateToModule(moduleId) {
+            alert(`انتقال به ماژول: ${moduleId}`);
+            // اینجا می‌توانید کد انتقال به صفحات مختلف را قرار دهید
+        }
+
+        // Auto-close sidebar when window is resized to desktop
+        window.addEventListener('resize', function () {
+            if (window.innerWidth > 992) {
+                closeSidebar();
+            }
+        });
+
+        // Initialize all collapse elements for proper arrow handling
+        document.addEventListener('DOMContentLoaded', function () {
+            const collapseElements = document.querySelectorAll('[data-bs-toggle="collapse"]');
+            collapseElements.forEach(element => {
+                element.addEventListener('click', function () {
+                    const arrow = this.querySelector('.menu-arrow');
+                    const target = this.getAttribute('data-bs-target');
+                    const collapse = document.querySelector(target);
+
+                    collapse.addEventListener('shown.bs.collapse', function () {
+                        arrow.classList.add('rotated');
+                    });
+
+                    collapse.addEventListener('hidden.bs.collapse', function () {
+                        arrow.classList.remove('rotated');
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
